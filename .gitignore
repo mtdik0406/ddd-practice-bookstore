@@ -1,0 +1,19 @@
+# 依存関係
+node_modules/
+.pnpm-store/
+
+# ビルド・テストの生成物
+dist/
+coverage/
+*.tsbuildinfo
+
+# 環境変数（秘密値）
+.env
+.env.*
+!.env.example
+
+# ログ
+*.log
+
+# OS
+.DS_Store
