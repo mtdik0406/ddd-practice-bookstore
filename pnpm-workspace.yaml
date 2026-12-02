@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  # tsxの間接依存
+  # 対応するバイナリが通常の依存解決で取得されるため、インストールスクリプトの実行を許可しない
+  esbuild: false
