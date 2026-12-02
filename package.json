@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "DDDを学ぶための書店アプリケーション",
   "scripts": {
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "check": "biome check .",
+    "check:fix": "biome check --write ."
   },
   "license": "UNLICENSED",
   "engines": {
@@ -20,6 +22,7 @@
   "type": "module",
   "private": true,
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"
