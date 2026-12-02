@@ -1,7 +1,7 @@
 import { DomainError } from "../../shared/domain-error.js";
 
 /**
- * レビューの評価（1〜5 の整数）
+ * レビューの評価
  */
 export class Rating {
   static readonly MIN = 1;
