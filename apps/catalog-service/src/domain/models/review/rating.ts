@@ -1,18 +1,18 @@
 import { DomainError } from "../../shared/domain-error.js";
 
+const MIN_RATING = 1;
+const MAX_RATING = 5;
+
 /**
  * レビューの評価
  */
 export class Rating {
-  static readonly MIN = 1;
-  static readonly MAX = 5;
-
   readonly #value: number;
 
   constructor(value: number) {
-    if (!Number.isInteger(value) || value < Rating.MIN || value > Rating.MAX) {
+    if (!Number.isInteger(value) || value < MIN_RATING || value > MAX_RATING) {
       throw new DomainError(
-        `評価は${Rating.MIN}から${Rating.MAX}までの整数でなければなりません（受け取った値: ${value}）`,
+        `評価は${MIN_RATING}から${MAX_RATING}までの整数でなければなりません（受け取った値: ${value}）`,
       );
     }
     this.#value = value;
