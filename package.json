@@ -5,7 +5,9 @@
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "check": "biome check .",
-    "check:fix": "biome check --write ."
+    "check:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest watch"
   },
   "license": "UNLICENSED",
   "engines": {
@@ -25,6 +27,8 @@
     "@biomejs/biome": "2.6.9",
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
