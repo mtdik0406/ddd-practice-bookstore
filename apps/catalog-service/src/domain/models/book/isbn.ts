@@ -27,24 +27,22 @@ export class Isbn {
   readonly #value: string;
 
   constructor(value: string) {
-    if (!/^\d+$/.test(value) || value.length !== ISBN_LENGTH) {
+    if (!isThirteenDigits(value)) {
       throw new DomainError(
         `ISBN は${ISBN_LENGTH}桁の数字でなければなりません（受け取った値: ${value}）`,
       );
     }
-    if (!GS1_PREFIXES.some((prefix) => value.startsWith(prefix))) {
+    if (!startsWithBookPrefix(value)) {
       throw new DomainError(
         `ISBN は ${GS1_PREFIXES.join(" または ")} で始まらなければなりません（受け取った値: ${value}）`,
       );
     }
-    if (value.startsWith(ISMN_PREFIX)) {
+    if (isMusicNumber(value)) {
       throw new DomainError(
         `ISBN は ${ISMN_PREFIX} で始まってはなりません（楽譜の番号 ISMN の範囲。受け取った値: ${value}）`,
       );
     }
-    const digitsWithoutCheckDigit = value.slice(0, -1);
-    const checkDigit = value.slice(-1);
-    if (calculateCheckDigit(digitsWithoutCheckDigit) !== checkDigit) {
+    if (!hasValidCheckDigit(value)) {
       throw new DomainError(`ISBN のチェック数字が正しくありません（受け取った値: ${value}）`);
     }
     this.#value = value;
@@ -57,6 +55,24 @@ export class Isbn {
   equals(other: Isbn): boolean {
     return this.#value === other.#value;
   }
+}
+
+function isThirteenDigits(value: string): boolean {
+  return /^\d+$/.test(value) && value.length === ISBN_LENGTH;
+}
+
+function startsWithBookPrefix(value: string): boolean {
+  return GS1_PREFIXES.some((prefix) => value.startsWith(prefix));
+}
+
+function isMusicNumber(value: string): boolean {
+  return value.startsWith(ISMN_PREFIX);
+}
+
+function hasValidCheckDigit(value: string): boolean {
+  const digitsWithoutCheckDigit = value.slice(0, -1);
+  const checkDigit = value.slice(-1);
+  return calculateCheckDigit(digitsWithoutCheckDigit) === checkDigit;
 }
 
 function calculateCheckDigit(digitsWithoutCheckDigit: string): string {
