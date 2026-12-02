@@ -195,6 +195,8 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  apps/catalog-service: {}
+
 packages:
 
   '@esbuild/aix-ppc64@0.28.2':
