@@ -1,16 +1,13 @@
+import { countCharacters } from "../../shared/count-characters.js";
 import { DomainError } from "../../shared/domain-error.js";
 
 /**
  * タイトルの最大文字数。規格ではなく、この書店が決めたルール。
  */
 const MAX_LENGTH = 1000;
-const graphemeSegmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
 /**
  * 書籍のタイトル（書名）
- *
- * 文字数は、人が見て数える文字数で数える（「𠮷」や「👨‍👩‍👧」も1文字）。
- * 前後に空白がある値は受け付けないので、空白を除いてから渡す。
  */
 export class Title {
   readonly #value: string;
@@ -43,8 +40,4 @@ function isBlank(value: string): boolean {
 
 function hasSurroundingWhitespace(value: string): boolean {
   return value !== value.trim();
-}
-
-function countCharacters(value: string): number {
-  return [...graphemeSegmenter.segment(value)].length;
 }
