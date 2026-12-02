@@ -1,0 +1,35 @@
+version: 2
+updates:
+  # ワークフローで使うアクション（コミット SHA で固定している）
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # 公開直後のバージョンは避ける（サプライチェーン攻撃への備え）
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+
+  # npm パッケージ（pnpm も npm として扱われる）
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # TypeScript 7.0 は dependency-cruiser が未対応（7.1 から対応）
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # 型定義は実行環境の Node.js（.nvmrc）のメジャーバージョンに合わせる
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: chore(deps)
