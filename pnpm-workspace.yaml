@@ -6,3 +6,10 @@ allowBuilds:
   # tsxの間接依存
   # 対応するバイナリが通常の依存解決で取得されるため、インストールスクリプトの実行を許可しない
   esbuild: false
+
+# サプライチェーン攻撃への備え（https://pnpm.io/supply-chain-security）
+# 公開から 3 日（4320 分）経っていない版はインストールしない（既定は 1 日）。
+# 急ぎの修正版を入れるときは、minimumReleaseAgeExclude に版まで指定して例外にする。
+minimumReleaseAge: 4320
+# 前の版より信頼の度合い（trusted publishing・provenance）が下がった版を拒否する
+trustPolicy: no-downgrade
