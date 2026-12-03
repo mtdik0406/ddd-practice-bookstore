@@ -1,5 +1,6 @@
 import { countCharacters } from "../../shared/count-characters.js";
 import { DomainError } from "../../shared/domain-error.js";
+import { hasSurroundingWhitespace, isBlank } from "../../shared/whitespace.js";
 
 /**
  * タイトルの最大文字数。規格ではなく、この書店が決めたルール。
@@ -32,12 +33,4 @@ export class Title {
   equals(other: Title): boolean {
     return this.#value === other.#value;
   }
-}
-
-function isBlank(value: string): boolean {
-  return value.trim() === "";
-}
-
-function hasSurroundingWhitespace(value: string): boolean {
-  return value !== value.trim();
 }
